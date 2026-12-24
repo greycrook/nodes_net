@@ -1,0 +1,4 @@
+Crash test: calling trigger_crash()...
+Thread 1 "mult_dbg" received signal SIGSEGV, Segmentation fault.
+#0  0x00000001004020f1 in trigger_crash () at mult.c:451
+#1  0x0000000100403b58 in main (argc=4, argv=0xa00000420) at mult.c:862

@@ -1,0 +1,1 @@
+fuzz_config: iterations=5000000 accepted=107600 rejected=4892410 crashes=0

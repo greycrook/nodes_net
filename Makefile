@@ -1,14 +1,19 @@
-CC = gcc
-CFLAGS = -O3 -Wall -Wextra -std=c11
-TARGET = multicast_node
-SOURCE = multicast_node.c
+CC ?= gcc
+CFLAGS ?= -O2 -Wall -Wextra
 
-all: $(TARGET)
+all: mult
 
-$(TARGET): $(SOURCE)
-	$(CC) $(CFLAGS) -o $(TARGET) $(SOURCE)
+mult: mult.c
+	$(CC) $(CFLAGS) -o mult mult.c
+
+debug: mult.c
+	$(CC) -g -O0 -Wall -Wextra -o mult mult.c
+
+fuzz_config: fuzz_config.c mult.c
+	$(CC) $(CFLAGS) -o fuzz_config fuzz_config.c
+
+fuzz: fuzz_config
+	./fuzz_config 1000000
 
 clean:
-	rm -f $(TARGET)
-
-.PHONY: all clean
+	rm -f mult fuzz_config mult.exe fuzz_config.exe core core.*
